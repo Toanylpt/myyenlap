@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trường THCS Nguyễn Văn A</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .slider-container { position: relative; overflow: hidden; }
+        .slider { display: flex; transition: transform 0.5s ease-in-out; }
+        .slide { min-width: 100%; }
+        .fade-in { animation: fadeIn 0.6s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                        <i class="fas fa-graduation-cap text-blue-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">THCS THỊ TRẤN II</h1>
+                        <p class="text-blue-200 text-sm">Tri thức - Đạo đức - Sáng tạo</p>
+                    </div>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-blue-700 shadow-md">
+        <div class="container mx-auto px-4">
+            <div id="nav-menu" class="hidden md:flex space-x-8 py-3">
+                <a href="#" onclick="showPage('home')" class="nav-link text-white hover:text-blue-200 transition-colors font-medium">
+                    <i class="fas fa-home mr-2"></i>Trang chủ
+                </a>
+                <a href="#" onclick="showPage('about')" class="nav-link text-white hover:text-blue-200 transition-colors font-medium">
+                    <i class="fas fa-info-circle mr-2"></i>Giới thiệu
+                </a>
+                <a href="#" onclick="showPage('news')" class="nav-link text-white hover:text-blue-200 transition-colors font-medium">
+                    <i class="fas fa-newspaper mr-2"></i>Tin tức - Sự kiện
+                </a>
+                <a href="#" onclick="showPage('study')" class="nav-link text-white hover:text-blue-200 transition-colors font-medium">
+                    <i class="fas fa-book mr-2"></i>Học tập
+                </a>
+                <a href="#" onclick="showPage('parents')" class="nav-link text-white hover:text-blue-200 transition-colors font-medium">
+                    <i class="fas fa-users mr-2"></i>Phụ huynh
+                </a>
+                <a href="#" onclick="showPage('contact')" class="nav-link text-white hover:text-blue-200 transition-colors font-medium">
+                    <i class="fas fa-phone mr-2"></i>Liên hệ
+                </a>
+            </div>
+            <!-- Mobile menu -->
+            <div id="mobile-nav" class="md:hidden hidden py-3 space-y-2">
+                <a href="#" onclick="showPage('home')" class="block text-white hover:text-blue-200 py-2">
+                    <i class="fas fa-home mr-2"></i>Trang chủ
+                </a>
+                <a href="#" onclick="showPage('about')" class="block text-white hover:text-blue-200 py-2">
+                    <i class="fas fa-info-circle mr-2"></i>Giới thiệu
+                </a>
+                <a href="#" onclick="showPage('news')" class="block text-white hover:text-blue-200 py-2">
+                    <i class="fas fa-newspaper mr-2"></i>Tin tức - Sự kiện
+                </a>
+                <a href="#" onclick="showPage('study')" class="block text-white hover:text-blue-200 py-2">
+                    <i class="fas fa-book mr-2"></i>Học tập
+                </a>
+                <a href="#" onclick="showPage('parents')" class="block text-white hover:text-blue-200 py-2">
+                    <i class="fas fa-users mr-2"></i>Phụ huynh
+                </a>
+                <a href="#" onclick="showPage('contact')" class="block text-white hover:text-blue-200 py-2">
+                    <i class="fas fa-phone mr-2"></i>Liên hệ
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="min-h-screen">
+        <!-- Trang chủ -->
+        <div id="home-page" class="page">
+            <!-- Slider -->
+            <div class="slider-container h-64 md:h-96 bg-gradient-to-r from-blue-600 to-blue-800">
+                <div class="slider h-full" id="image-slider">
+                    <div class="slide bg-gradient-to-r from-blue-600 to-blue-800 flex items-center justify-center text-white">
+                        <div class="text-center px-4">
+                            <h2 class="text-3xl md:text-5xl font-bold mb-4">Chào mừng đến với THCS Nguyễn Văn A</h2>
+                            <p class="text-lg md:text-xl">Nơi ươm mầm tri thức và phát triển nhân cách</p>
+                        </div>
+                    </div>
+                    <div class="slide bg-gradient-to-r from-green-600 to-blue-600 flex items-center justify-center text-white">
+                        <div class="text-center px-4">
+                            <h2 class="text-3xl md:text-5xl font-bold mb-4">Giáo dục chất lượng cao</h2>
+                            <p class="text-lg md:text-xl">Đội ngũ giáo viên tận tâm và chương trình học hiện đại</p>
+                        </div>
+                    </div>
+                    <div class="slide bg-gradient-to-r from-purple-600 to-blue-600 flex items-center justify-center text-white">
+                        <div class="text-center px-4">
+                            <h2 class="text-3xl md:text-5xl font-bold mb-4">Hoạt động ngoại khóa phong phú</h2>
+                            <p class="text-lg md:text-xl">Phát triển toàn diện kỹ năng và tài năng học sinh</p>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="prevSlide()" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-2 rounded-full">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button onclick="nextSlide()" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-2 rounded-full">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="container mx-auto px-4 py-12">
+                <!-- Giới thiệu ngắn -->
+                <section class="mb-12 fade-in">
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h2 class="text-3xl font-bold text-blue-600 mb-6 text-center">Về trường chúng tôi</h2>
+                        <div class="grid md:grid-cols-2 gap-8 items-center">
+                            <div>
+                                <p class="text-gray-700 leading-relaxed mb-4">
+                                    Trường THCS Nguyễn Văn A là một trong những trường trung học cơ sở hàng đầu trong khu vực, 
+                                    với hơn 30 năm kinh nghiệm trong việc giáo dục và đào tạo thế hệ trẻ.
+                                </p>
+                                <p class="text-gray-700 leading-relaxed">
+                                    Chúng tôi cam kết mang đến môi trường học tập tốt nhất, giúp học sinh phát triển toàn diện 
+                                    về tri thức, kỹ năng và nhân cách.
+                                </p>
+                            </div>
+                            <div class="bg-blue-50 p-6 rounded-lg">
+                                <div class="grid grid-cols-2 gap-4 text-center">
+                                    <div>
+                                        <div class="text-3xl font-bold text-blue-600">1200+</div>
+                                        <div class="text-gray-600">Học sinh</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-3xl font-bold text-blue-600">80+</div>
+                                        <div class="text-gray-600">Giáo viên</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-3xl font-bold text-blue-600">30+</div>
+                                        <div class="text-gray-600">Năm kinh nghiệm</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-3xl font-bold text-blue-600">95%</div>
+                                        <div class="text-gray-600">Tỷ lệ đỗ THPT</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Thông báo mới -->
+                <section class="mb-12 fade-in">
+                    <h2 class="text-3xl font-bold text-blue-600 mb-6 text-center">Thông báo mới</h2>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+                            <div class="text-blue-600 mb-3">
+                                <i class="fas fa-bullhorn text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">Thông báo nghỉ Tết Nguyên đán</h3>
+                            <p class="text-gray-600 text-sm mb-3">15/01/2024</p>
+                            <p class="text-gray-700">Trường thông báo lịch nghỉ Tết Nguyên đán 2024 từ ngày 8/2 đến 18/2...</p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+                            <div class="text-blue-600 mb-3">
+                                <i class="fas fa-calendar text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">Lịch thi học kỳ II</h3>
+                            <p class="text-gray-600 text-sm mb-3">10/01/2024</p>
+                            <p class="text-gray-700">Lịch thi học kỳ II năm học 2023-2024 dự kiến diễn ra từ ngày 15/5...</p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+                            <div class="text-blue-600 mb-3">
+                                <i class="fas fa-trophy text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">Cuộc thi Khoa học kỹ thuật</h3>
+                            <p class="text-gray-600 text-sm mb-3">05/01/2024</p>
+                            <p class="text-gray-700">Thông báo tổ chức cuộc thi Khoa học kỹ thuật dành cho học sinh THCS...</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Trang Giới thiệu -->
+        <div id="about-page" class="page hidden">
+            <div class="bg-blue-600 text-white py-12">
+                <div class="container mx-auto px-4 text-center">
+                    <h1 class="text-4xl font-bold mb-4">Giới thiệu trường</h1>
+                    <p class="text-xl">Tìm hiểu về lịch sử và đội ngũ của chúng tôi</p>
+                </div>
+            </div>
+            <div class="container mx-auto px-4 py-12">
+                <div class="grid md:grid-cols-2 gap-12 mb-12">
+                    <div class="fade-in">
+                        <h2 class="text-3xl font-bold text-blue-600 mb-6">Lịch sử trường</h2>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            Trường THCS Nguyễn Văn A được thành lập vào năm 1993, bắt đầu với 200 học sinh và 15 giáo viên. 
+                            Qua hơn 30 năm phát triển, trường đã trở thành một trong những cơ sở giáo dục uy tín nhất trong khu vực.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            Với phương châm "Tri thức - Đạo đức - Sáng tạo", trường luôn nỗ lực không ngừng để nâng cao chất lượng giáo dục, 
+                            tạo ra môi trường học tập tích cực và hiện đại.
+                        </p>
+                    </div>
+                    <div class="fade-in">
+                        <h2 class="text-3xl font-bold text-blue-600 mb-6">Cơ cấu tổ chức</h2>
+                        <div class="space-y-4">
+                            <div class="bg-white p-4 rounded-lg shadow">
+                                <h3 class="font-bold text-lg">Ban Giám hiệu</h3>
+                                <p class="text-gray-600">Hiệu trưởng, Phó Hiệu trưởng</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow">
+                                <h3 class="font-bold text-lg">Các Tổ chuyên môn</h3>
+                                <p class="text-gray-600">Toán - Lý, Văn - Sử - Địa, Ngoại ngữ, Tự nhiên</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg shadow">
+                                <h3 class="font-bold text-lg">Phòng ban</h3>
+                                <p class="text-gray-600">Phòng Đào tạo, Phòng Hành chính, Thư viện</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="fade-in">
+                    <h2 class="text-3xl font-bold text-blue-600 mb-8 text-center">Đội ngũ giáo viên</h2>
+                    <div class="grid md:grid-cols-4 gap-6">
+                        <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                            <div class="w-20 h-20 bg-blue-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-user-tie text-blue-600 text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">Nguyễn Văn Nam</h3>
+                            <p class="text-blue-600 font-medium">Hiệu trưởng</p>
+                            <p class="text-gray-600 text-sm">Thạc sĩ Giáo dục học</p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                            <div class="w-20 h-20 bg-blue-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-user-tie text-blue-600 text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">Trần Thị Lan</h3>
+                            <p class="text-blue-600 font-medium">Phó Hiệu trưởng</p>
+                            <p class="text-gray-600 text-sm">Thạc sĩ Toán học</p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                            <div class="w-20 h-20 bg-blue-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-chalkboard-teacher text-blue-600 text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">Lê Văn Hùng</h3>
+                            <p class="text-blue-600 font-medium">Tổ trưởng Toán - Lý</p>
+                            <p class="text-gray-600 text-sm">Cử nhân Toán học</p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                            <div class="w-20 h-20 bg-blue-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-chalkboard-teacher text-blue-600 text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">Phạm Thị Mai</h3>
+                            <p class="text-blue-600 font-medium">Tổ trưởng Văn - Sử</p>
+                            <p class="text-gray-600 text-sm">Thạc sĩ Ngữ văn</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Trang Tin tức - Sự kiện -->
+        <div id="news-page" class="page hidden">
+            <div class="bg-blue-600 text-white py-12">
+                <div class="container mx-auto px-4 text-center">
+                    <h1 class="text-4xl font-bold mb-4">Tin tức - Sự kiện</h1>
+                    <p class="text-xl">Cập nhật những hoạt động mới nhất của trường</p>
+                </div>
+            </div>
+            <div class="container mx-auto px-4 py-12">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="md:col-span-2">
+                        <div class="space-y-8">
+                            <article class="bg-white rounded-lg shadow-lg overflow-hidden fade-in">
+                                <div class="h-48 bg-gradient-to-r from-blue-400 to-blue-600 flex items-center justify-center">
+                                    <i class="fas fa-graduation-cap text-white text-6xl"></i>
+                                </div>
+                                <div class="p-6">
+                                    <div class="flex items-center text-gray-500 text-sm mb-2">
+                                        <i class="fas fa-calendar mr-2"></i>
+                                        <span>20/01/2024</span>
+                                        <i class="fas fa-user ml-4 mr-2"></i>
+                                        <span>Ban Giám hiệu</span>
+                                    </div>
+                                    <h2 class="text-2xl font-bold text-gray-800 mb-3">Lễ khai giảng năm học mới 2024-2025</h2>
+                                    <p class="text-gray-600 leading-relaxed">
+                                        Sáng ngày 5/9/2024, trường THCS Nguyễn Văn A đã tổ chức long trọng lễ khai giảng năm học mới 
+                                        với sự tham dự của toàn thể thầy cô, học sinh và phụ huynh...
+                                    </p>
+                                    <button class="mt-4 text-blue-600 hover:text-blue-800 font-medium">
+                                        Đọc thêm <i class="fas fa-arrow-right ml-1"></i>
+                                    </button>
+                                </div>
+                            </article>
+
+                            <article class="bg-white rounded-lg shadow-lg overflow-hidden fade-in">
+                                <div class="h-48 bg-gradient-to-r from-green-400 to-green-600 flex items-center justify-center">
+                                    <i class="fas fa-trophy text-white text-6xl"></i>
+                                </div>
+                                <div class="p-6">
+                                    <div class="flex items-center text-gray-500 text-sm mb-2">
+                                        <i class="fas fa-calendar mr-2"></i>
+                                        <span>15/01/2024</span>
+                                        <i class="fas fa-user ml-4 mr-2"></i>
+                                        <span>Tổ Toán - Lý</span>
+                                    </div>
+                                    <h2 class="text-2xl font-bold text-gray-800 mb-3">Học sinh đạt giải cao tại Olympic Toán học</h2>
+                                    <p class="text-gray-600 leading-relaxed">
+                                        Chúc mừng em Nguyễn Văn An lớp 9A đã đạt giải Nhì cấp tỉnh tại kỳ thi Olympic Toán học năm 2024. 
+                                        Đây là thành quả của sự nỗ lực học tập và sự hướng dẫn tận tình của thầy cô...
+                                    </p>
+                                    <button class="mt-4 text-blue-600 hover:text-blue-800 font-medium">
+                                        Đọc thêm <i class="fas fa-arrow-right ml-1"></i>
+                                    </button>
+                                </div>
+                            </article>
+
+                            <article class="bg-white rounded-lg shadow-lg overflow-hidden fade-in">
+                                <div class="h-48 bg-gradient-to-r from-purple-400 to-purple-600 flex items-center justify-center">
+                                    <i class="fas fa-music text-white text-6xl"></i>
+                                </div>
+                                <div class="p-6">
+                                    <div class="flex items-center text-gray-500 text-sm mb-2">
+                                        <i class="fas fa-calendar mr-2"></i>
+                                        <span>10/01/2024</span>
+                                        <i class="fas fa-user ml-4 mr-2"></i>
+                                        <span>Đoàn trường</span>
+                                    </div>
+                                    <h2 class="text-2xl font-bold text-gray-800 mb-3">Chương trình văn nghệ chào mừng 20/11</h2>
+                                    <p class="text-gray-600 leading-relaxed">
+                                        Nhân dịp kỷ niệm ngày Nhà giáo Việt Nam 20/11, trường đã tổ chức chương trình văn nghệ 
+                                        với nhiều tiết mục đặc sắc do chính các em học sinh biểu diễn...
+                                    </p>
+                                    <button class="mt-4 text-blue-600 hover:text-blue-800 font-medium">
+                                        Đọc thêm <i class="fas fa-arrow-right ml-1"></i>
+                                    </button>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-lg shadow-lg p-6 fade-in">
+                            <h3 class="text-xl font-bold text-blue-600 mb-4">Sự kiện sắp tới</h3>
+                            <div class="space-y-4">
+                                <div class="border-l-4 border-blue-500 pl-4">
+                                    <div class="text-sm text-gray-500">25/01/2024</div>
+                                    <div class="font-medium">Họp phụ huynh học kỳ II</div>
+                                </div>
+                                <div class="border-l-4 border-green-500 pl-4">
+                                    <div class="text-sm text-gray-500">30/01/2024</div>
+                                    <div class="font-medium">Thi học sinh giỏi cấp trường</div>
+                                </div>
+                                <div class="border-l-4 border-purple-500 pl-4">
+                                    <div class="text-sm text-gray-500">05/02/2024</div>
+                                    <div class="font-medium">Lễ tổng kết học kỳ I</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg p-6 fade-in">
+                            <h3 class="text-xl font-bold text-blue-600 mb-4">Thông báo nhanh</h3>
+                            <div class="space-y-3">
+                                <div class="bg-blue-50 p-3 rounded">
+                                    <div class="text-sm font-medium text-blue-800">Lịch nghỉ Tết</div>
+                                    <div class="text-xs text-blue-600">Từ 8/2 đến 18/2/2024</div>
+                                </div>
+                                <div class="bg-green-50 p-3 rounded">
+                                    <div class="text-sm font-medium text-green-800">Đăng ký học thêm</div>
+                                    <div class="text-xs text-green-600">Hạn cuối: 30/01/2024</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trang Học tập -->
+        <div id="study-page" class="page hidden">
+            <div class="bg-blue-600 text-white py-12">
+                <div class="container mx-auto px-4 text-center">
+                    <h1 class="text-4xl font-bold mb-4">Học tập</h1>
+                    <p class="text-xl">Tài liệu và kế hoạch giảng dạy</p>
+                </div>
+            </div>
+            <div class="container mx-auto px-4 py-12">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg p-6 fade-in">
+                        <div class="text-blue-600 mb-4">
+                            <i class="fas fa-book text-4xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Tài liệu học tập</h3>
+                        <div class="space-y-3">
+                            <a href="#" class="block p-3 bg-gray-50 rounded hover:bg-blue-50 transition-colors">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-pdf text-red-500 mr-3"></i>
+                                    <div>
+                                        <div class="font-medium">Sách giáo khoa lớp 6</div>
+                                        <div class="text-sm text-gray-500">PDF - 15MB</div>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#" class="block p-3 bg-gray-50 rounded hover:bg-blue-50 transition-colors">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-pdf text-red-500 mr-3"></i>
+                                    <div>
+                                        <div class="font-medium">Sách giáo khoa lớp 7</div>
+                                        <div class="text-sm text-gray-500">PDF - 18MB</div>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#" class="block p-3 bg-gray-50 rounded hover:bg-blue-50 transition-colors">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-pdf text-red-500 mr-3"></i>
+                                    <div>
+                                        <div class="font-medium">Sách giáo khoa lớp 8</div>
+                                        <div class="text-sm text-gray-500">PDF - 20MB</div>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#" class="block p-3 bg-gray-50 rounded hover:bg-blue-50 transition-colors">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-pdf text-red-500 mr-3"></i>
+                                    <div>
+                                        <div class="font-medium">Sách giáo khoa lớp 9</div>
+                                        <div class="text-sm text-gray-500">PDF - 22MB</div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-6 fade-in">
+                        <div class="text-green-600 mb-4">
+                            <i class="fas fa-clipboard-list text-4xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Đề thi mẫu</h3>
+                        <div class="space-y-3">
+                            <a href="#" class="block p-3 bg-gray-50 rounded hover:bg-green-50 transition-colors">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-word text-blue-500 mr-3"></i>
+                                    <div>
+                                        <div class="font-medium">Đề thi Toán học kỳ I</div>
+                                        <div class="text-sm text-gray-500">DOCX - 2MB</div>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#" class="block p-3 bg-gray-50 rounded hover:bg-green-50 transition-colors">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-word text-blue-500 mr-3"></i>
+                                    <div>
+                                        <div class="font-medium">Đề thi Văn học kỳ I</div>
+                                        <div class="text-sm text-gray-500">DOCX - 1.5MB</div>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#" class="block p-3 bg-gray-50 rounded hover:bg-green-50 transition-colors">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-word text-blue-500 mr-3"></i>
+                                    <div>
+                                        <div class="font-medium">Đề thi Anh văn học kỳ I</div>
+                                        <div class="text-sm text-gray-500">DOCX - 3MB</div>
+                                    </div>
+                                </div>
+                            </a>
+                            <a href="#" class="block p-3 bg-gray-50 rounded hover:bg-green-50 transition-colors">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-word text-blue-500 mr-3"></i>
+                                    <div>
+                                        <div class="font-medium">Đề thi Lý học kỳ I</div>
+                                        <div class="text-sm text-gray-500">DOCX - 2.5MB</div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-6 fade-in">
+                        <div class="text-purple-600 mb-4">
+                            <i class="fas fa-calendar-alt text-4xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Kế hoạch giảng dạy</h3>
+                        <div class="space-y-3">
+                            <div class="p-3 bg-gray-50 rounded">
+                                <div class="font-medium text-purple-600">Tuần 1-4</div>
+                                <div class="text-sm text-gray-600">Ôn tập kiến thức cũ</div>
+                            </div>
+                            <div class="p-3 bg-gray-50 rounded">
+                                <div class="font-medium text-purple-600">Tuần 5-12</div>
+                                <div class="text-sm text-gray-600">Chương trình mới học kỳ I</div>
+                            </div>
+                            <div class="p-3 bg-gray-50 rounded">
+                                <div class="font-medium text-purple-600">Tuần 13-16</div>
+                                <div class="text-sm text-gray-600">Ôn tập và kiểm tra</div>
+                            </div>
+                            <div class="p-3 bg-gray-50 rounded">
+                                <div class="font-medium text-purple-600">Tuần 17-20</div>
+                                <div class="text-sm text-gray-600">Thi học kỳ I</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 bg-white rounded-lg shadow-lg p-8 fade-in">
+                    <h2 class="text-2xl font-bold text-blue-600 mb-6 text-center">Thời khóa biểu mẫu</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse border border-gray-300">
+                            <thead>
+                                <tr class="bg-blue-600 text-white">
+                                    <th class="border border-gray-300 p-3">Tiết</th>
+                                    <th class="border border-gray-300 p-3">Thứ 2</th>
+                                    <th class="border border-gray-300 p-3">Thứ 3</th>
+                                    <th class="border border-gray-300 p-3">Thứ 4</th>
+                                    <th class="border border-gray-300 p-3">Thứ 5</th>
+                                    <th class="border border-gray-300 p-3">Thứ 6</th>
+                                    <th class="border border-gray-300 p-3">Thứ 7</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-300 p-3 font-medium bg-gray-50">1</td>
+                                    <td class="border border-gray-300 p-3">Toán</td>
+                                    <td class="border border-gray-300 p-3">Văn</td>
+                                    <td class="border border-gray-300 p-3">Anh</td>
+                                    <td class="border border-gray-300 p-3">Lý</td>
+                                    <td class="border border-gray-300 p-3">Hóa</td>
+                                    <td class="border border-gray-300 p-3">Thể dục</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 p-3 font-medium bg-gray-50">2</td>
+                                    <td class="border border-gray-300 p-3">Văn</td>
+                                    <td class="border border-gray-300 p-3">Toán</td>
+                                    <td class="border border-gray-300 p-3">Sinh</td>
+                                    <td class="border border-gray-300 p-3">Anh</td>
+                                    <td class="border border-gray-300 p-3">Địa</td>
+                                    <td class="border border-gray-300 p-3">Âm nhạc</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 p-3 font-medium bg-gray-50">3</td>
+                                    <td class="border border-gray-300 p-3">Lý</td>
+                                    <td class="border border-gray-300 p-3">Hóa</td>
+                                    <td class="border border-gray-300 p-3">Toán</td>
+                                    <td class="border border-gray-300 p-3">Văn</td>
+                                    <td class="border border-gray-300 p-3">Sử</td>
+                                    <td class="border border-gray-300 p-3">Mỹ thuật</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 p-3 font-medium bg-gray-50">4</td>
+                                    <td class="border border-gray-300 p-3">Sinh</td>
+                                    <td class="border border-gray-300 p-3">Địa</td>
+                                    <td class="border border-gray-300 p-3">Văn</td>
+                                    <td class="border border-gray-300 p-3">Toán</td>
+                                    <td class="border border-gray-300 p-3">Anh</td>
+                                    <td class="border border-gray-300 p-3">Công nghệ</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-300 p-3 font-medium bg-gray-50">5</td>
+                                    <td class="border border-gray-300 p-3">Anh</td>
+                                    <td class="border border-gray-300 p-3">Sử</td>
+                                    <td class="border border-gray-300 p-3">GDCD</td>
+                                    <td class="border border-gray-300 p-3">Sinh</td>
+                                    <td class="border border-gray-300 p-3">Tin học</td>
+                                    <td class="border border-gray-300 p-3">Hoạt động tập thể</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trang Phụ huynh -->
+        <div id="parents-page" class="page hidden">
+            <div class="bg-blue-600 text-white py-12">
+                <div class="container mx-auto px-4 text-center">
+                    <h1 class="text-4xl font-bold mb-4">Dành cho Phụ huynh</h1>
+                    <p class="text-xl">Thông tin và hướng dẫn cho phụ huynh học sinh</p>
+                </div>
+            </div>
+            <div class="container mx-auto px-4 py-12">
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="bg-white rounded-lg shadow-lg p-8 fade-in">
+                        <div class="text-blue-600 mb-4">
+                            <i class="fas fa-users text-4xl"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-blue-600 mb-6">Thông báo họp phụ huynh</h2>
+                        <div class="space-y-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h3 class="font-bold text-lg mb-2">Họp phụ huynh học kỳ II</h3>
+                                <div class="text-gray-600 space-y-1">
+                                    <div><i class="fas fa-calendar mr-2"></i>Thời gian: 25/01/2024 - 19:00</div>
+                                    <div><i class="fas fa-map-marker-alt mr-2"></i>Địa điểm: Hội trường trường</div>
+                                    <div><i class="fas fa-clipboard-list mr-2"></i>Nội dung: Tổng kết học kỳ I, kế hoạch học kỳ II</div>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <h3 class="font-bold text-lg mb-2">Họp Ban đại diện cha mẹ học sinh</h3>
+                                <div class="text-gray-600 space-y-1">
+                                    <div><i class="fas fa-calendar mr-2"></i>Thời gian: 30/01/2024 - 18:30</div>
+                                    <div><i class="fas fa-map-marker-alt mr-2"></i>Địa điểm: Phòng họp Ban Giám hiệu</div>
+                                    <div><i class="fas fa-clipboard-list mr-2"></i>Nội dung: Đóng góp ý kiến hoạt động trường</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8 fade-in">
+                        <div class="text-green-600 mb-4">
+                            <i class="fas fa-phone text-4xl"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-blue-600 mb-6">Hướng dẫn liên hệ</h2>
+                        <div class="space-y-4">
+                            <div class="border-l-4 border-blue-500 pl-4">
+                                <h3 class="font-bold">Liên hệ với giáo viên chủ nhiệm</h3>
+                                <p class="text-gray-600">Thời gian: Thứ 2-6, 16:00-17:00</p>
+                                <p class="text-gray-600">Cách thức: Gọi điện hoặc đến trực tiếp</p>
+                            </div>
+                            <div class="border-l-4 border-green-500 pl-4">
+                                <h3 class="font-bold">Liên hệ với Ban Giám hiệu</h3>
+                                <p class="text-gray-600">Thời gian: Thứ 2-6, 7:30-11:30, 13:30-17:00</p>
+                                <p class="text-gray-600">Cách thức: Đặt lịch hẹn trước qua điện thoại</p>
+                            </div>
+                            <div class="border-l-4 border-purple-500 pl-4">
+                                <h3 class="font-bold">Phản ánh, kiến nghị</h3>
+                                <p class="text-gray-600">Email: phanhoi@thcsnva.edu.vn</p>
+                                <p class="text-gray-600">Hotline: 0123.456.789</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-8 fade-in">
+                    <h2 class="text-2xl font-bold text-blue-600 mb-6 text-center">Hướng dẫn theo dõi học tập của con</h2>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-blue-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-book-open text-blue-600 text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">Theo dõi bài tập</h3>
+                            <p class="text-gray-600">Kiểm tra sổ liên lạc hàng ngày, hỗ trợ con làm bài tập về nhà</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-green-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-chart-line text-green-600 text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">Theo dõi điểm số</h3>
+                            <p class="text-gray-600">Thường xuyên liên hệ với giáo viên để nắm bắt kết quả học tập</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-purple-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <i class="fas fa-comments text-purple-600 text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-lg mb-2">Giao tiếp với con</h3>
+                            <p class="text-gray-600">Tạo môi trường thoải mái để con chia sẻ về việc học ở trường</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg p-8 fade-in">
+                    <h2 class="text-2xl font-bold text-blue-600 mb-4 text-center">Quy định chung</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-bold text-lg mb-3 text-blue-600">Thời gian học tập</h3>
+                            <ul class="space-y-2 text-gray-700">
+                                <li><i class="fas fa-clock mr-2 text-blue-500"></i>Sáng: 7:00 - 11:15</li>
+                                <li><i class="fas fa-clock mr-2 text-blue-500"></i>Chiều: 13:30 - 17:00 (nếu có)</li>
+                                <li><i class="fas fa-clock mr-2 text-blue-500"></i>Thứ 7: 7:00 - 11:15</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg mb-3 text-blue-600">Quy định đồng phục</h3>
+                            <ul class="space-y-2 text-gray-700">
+                                <li><i class="fas fa-tshirt mr-2 text-blue-500"></i>Thứ 2, 6: Đồng phục trắng xanh</li>
+                                <li><i class="fas fa-tshirt mr-2 text-blue-500"></i>Thứ 3, 4, 5: Đồng phục thể dục</li>
+                                <li><i class="fas fa-tshirt mr-2 text-blue-500"></i>Thứ 7: Đồng phục Đoàn, Đội</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trang Liên hệ -->
+        <div id="contact-page" class="page hidden">
+            <div class="bg-blue-600 text-white py-12">
+                <div class="container mx-auto px-4 text-center">
+                    <h1 class="text-4xl font-bold mb-4">Liên hệ</h1>
+                    <p class="text-xl">Thông tin liên hệ và địa chỉ trường</p>
+                </div>
+            </div>
+            <div class="container mx-auto px-4 py-12">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="fade-in">
+                        <h2 class="text-3xl font-bold text-blue-600 mb-6">Thông tin liên hệ</h2>
+                        <div class="bg-white rounded-lg shadow-lg p-8">
+                            <div class="space-y-6">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-map-marker-alt text-blue-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-lg mb-1">Địa chỉ</h3>
+                                        <p class="text-gray-600">123 Đường Giáo Dục, Phường Tân Phú, Quận 7, TP.HCM</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-phone text-green-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-lg mb-1">Điện thoại</h3>
+                                        <p class="text-gray-600">028.1234.5678</p>
+                                        <p class="text-gray-600">Hotline: 0123.456.789</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-envelope text-purple-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-lg mb-1">Email</h3>
+                                        <p class="text-gray-600">info@thcsnva.edu.vn</p>
+                                        <p class="text-gray-600">phanhoi@thcsnva.edu.vn</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-clock text-orange-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-lg mb-1">Giờ làm việc</h3>
+                                        <p class="text-gray-600">Thứ 2 - Thứ 6: 7:00 - 17:00</p>
+                                        <p class="text-gray-600">Thứ 7: 7:00 - 11:30</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fade-in">
+                        <h2 class="text-3xl font-bold text-blue-600 mb-6">Gửi tin nhắn</h2>
+                        <div class="bg-white rounded-lg shadow-lg p-8">
+                            <form class="space-y-6">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Họ và tên *</label>
+                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Nhập họ và tên">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Email *</label>
+                                    <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Nhập địa chỉ email">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Số điện thoại</label>
+                                    <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Nhập số điện thoại">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Chủ đề</label>
+                                    <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option>Chọn chủ đề</option>
+                                        <option>Tư vấn tuyển sinh</option>
+                                        <option>Phản ánh về học tập</option>
+                                        <option>Góp ý về trường</option>
+                                        <option>Khác</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Nội dung *</label>
+                                    <textarea rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Nhập nội dung tin nhắn"></textarea>
+                                </div>
+                                <button type="button" onclick="showDemo()" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+                                    <i class="fas fa-paper-plane mr-2"></i>Gửi tin nhắn
+                                </button>
+                                <p class="text-sm text-gray-500 text-center">
+                                    <i class="fas fa-info-circle mr-1"></i>
+                                    Đây là form demo - tin nhắn sẽ không được gửi thực tế
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 fade-in">
+                    <h2 class="text-3xl font-bold text-blue-600 mb-6 text-center">Bản đồ vị trí</h2>
+                    <div class="bg-white rounded-lg shadow-lg p-4">
+                        <div class="h-96 bg-gray-200 rounded-lg flex items-center justify-center">
+                            <div class="text-center text-gray-500">
+                                <i class="fas fa-map-marked-alt text-6xl mb-4"></i>
+                                <p class="text-lg font-medium">Bản đồ Google Maps</p>
+                                <p class="text-sm">123 Đường Giáo Dục, Phường Tân Phú, Quận 7, TP.HCM</p>
+                                <button onclick="openMap()" class="mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                    <i class="fas fa-external-link-alt mr-2"></i>Xem trên Google Maps
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">THCS Nguyễn Văn A</h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Trường Trung học Cơ sở Nguyễn Văn A - Nơi ươm mầm tri thức và phát triển nhân cách cho thế hệ trẻ.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Liên kết nhanh</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" onclick="showPage('home')" class="text-gray-300 hover:text-white transition-colors">Trang chủ</a></li>
+                        <li><a href="#" onclick="showPage('about')" class="text-gray-300 hover:text-white transition-colors">Giới thiệu</a></li>
+                        <li><a href="#" onclick="showPage('news')" class="text-gray-300 hover:text-white transition-colors">Tin tức</a></li>
+                        <li><a href="#" onclick="showPage('study')" class="text-gray-300 hover:text-white transition-colors">Học tập</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Thông tin</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>123 Đường Giáo Dục, Q.7, TP.HCM</li>
+                        <li><i class="fas fa-phone mr-2"></i>028.1234.5678</li>
+                        <li><i class="fas fa-envelope mr-2"></i>info@thcsnva.edu.vn</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Theo dõi chúng tôi</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-blue-400 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center hover:bg-red-700 transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2024 Trường THCS Nguyễn Văn A. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Slider functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            const slider = document.getElementById('image-slider');
+            slider.style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Auto slide
+        setInterval(nextSlide, 5000);
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileNav = document.getElementById('mobile-nav');
+            const navMenu = document.getElementById('nav-menu');
+            
+            mobileNav.classList.toggle('hidden');
+            navMenu.classList.toggle('hidden');
+        });
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.add('hidden');
+            });
+
+            // Show selected page
+            document.getElementById(pageId + '-page').classList.remove('hidden');
+
+            // Update active nav link
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('text-blue-200', 'font-bold');
+                link.classList.add('text-white');
+            });
+
+            // Close mobile menu
+            document.getElementById('mobile-nav').classList.add('hidden');
+            document.getElementById('nav-menu').classList.remove('hidden');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+
+            // Add fade-in animation to new page content
+            setTimeout(() => {
+                const fadeElements = document.querySelectorAll('#' + pageId + '-page .fade-in');
+                fadeElements.forEach((el, index) => {
+                    setTimeout(() => {
+                        el.style.opacity = '0';
+                        el.style.transform = 'translateY(20px)';
+                        el.style.animation = 'fadeIn 0.6s ease-in forwards';
+                    }, index * 100);
+                });
+            }, 50);
+        }
+
+        // Demo functions
+        function showDemo() {
+            alert('Đây là form demo. Trong thực tế, tin nhắn sẽ được gửi đến email của trường.');
+        }
+
+        function openMap() {
+            alert('Đây là demo. Trong thực tế sẽ mở Google Maps với địa chỉ thực của trường.');
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'970fea93452eb1e9',t:'MTc1NTUwNDQzMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
